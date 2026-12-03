@@ -1,0 +1,77 @@
+---
+name: dominio-homologar
+description: Use no FIM de um ciclo de specs de domínio — quando as specs já passaram por `dominio-verificar` e chegou a hora de fechar. Roda a suíte completa de cada repositório afetado, reescreve ou confere as páginas do catálogo no branch `dominio/<slug>` do central, prepara as perguntas de arquitetura e pede a aprovação dos merges, sem fazer merge. Normalmente despachada pelo `dominio-orquestrar` em contexto isolado. NÃO use por spec no meio do ciclo (isso é `dominio-verificar`), nem para mudança feita por `dominio-alterar`.
+---
+
+# dominio-homologar
+
+Fim do ciclo. Três coisas: a suíte inteira de cada repo, o catálogo em dia, e as perguntas que só o humano responde.
+
+## Insumos
+
+Você roda em sessão limpa. Precisa receber:
+
+- **as specs do ciclo e seus vereditos** — `<central>/specs/<slug>.md` e `<slug>-veredito.md`;
+- **o projeto central**;
+- **o ref base de cada repo, por spec** — o do ciclo, não o da última volta de correção.
+
+Faltou um? **Pare e diga qual.** Spec em quarentena (não fechou) não entra.
+
+## Passo 1 — A suíte completa de cada repo
+
+Em cada repo afetado, no branch `dominio/<slug>`, rode **tudo** o que `como-trabalhar.md` (ou as instruções do repo) lista: unitário, integração, lint, build. Uma vez, aqui, **antes de abrir o código**. O que só ela pega é quebra fora da demanda — teste antigo reprovando o comportamento novo, migration que colide, config compartilhada.
+
+Reporte número real por repo e suíte: executa, passa, falha.
+
+## Passo 2 — O catálogo
+
+Com a suíte verde num repo, no branch `dominio/<slug>` do central:
+
+1. Reescreva só as seções afetadas das páginas daquele repo (`oferece.md` para rota/evento/tabela nova, `depende.md` nos dois repos da aresta — inclusive contrato espelhado —, `mapa.md`, `como-trabalhar.md`), no formato do `dominio-descrever`. Se o critério `[central]` já está satisfeito, só confira.
+2. No `index.md`, `commit` = `git -C <pasta> rev-parse --short dominio/<slug>` e `atualizado` = hoje.
+3. Nunca escreva caminho local nas páginas versionadas.
+4. Comite as páginas no branch do central.
+
+Repo com suíte vermelha: não atualize as páginas dele; o problema vai para o reporte.
+
+## Passo 3 — Perguntas de arquitetura
+
+Agora pode ler o código. Prepare as perguntas com **uma observação concreta cada** — um ponto do código, uma frase. **Você não responde nenhuma.**
+
+```markdown
+- Isto segura se o volume triplicar?
+  [observação concreta]
+- Algum acoplamento novo entre repos preocupa? (contrato espelhado, chamada síncrona nova, banco compartilhado)
+  [observação concreta]
+- A ordem de entrega e a compatibilidade da spec valem no deploy real?
+  [observação concreta, ou "sem divergência aparente"]
+- A implementação diverge da spec em algum ponto não sinalizado?
+  [aponte, ou "sem divergência aparente"]
+- Há dívida criada conscientemente? Foi registrada?
+  [observação concreta]
+- Você assinaria embaixo disto como se tivesse escrito à mão?
+  (só o humano responde)
+```
+
+Observação concreta é "`AnuncioController` busca as 5571 cidades a cada requisição, sem cache", não "a performance pode ser um problema".
+
+## Passo 4 — Reporte e pedido de merge
+
+```markdown
+## O que mudou
+- `<repo>` — `dominio/<slug>` — <uma linha>
+- central — páginas reescritas: <repo/página, …>
+
+## O que está vermelho
+| repo | suíte | executa | passa | falha |
+|---|---|---|---|---|
+
+## O que precisa da sua decisão
+[as perguntas de arquitetura, mais o que a suíte expôs]
+
+## Merges pedidos
+Na ordem de entrega: `<repo>`: `dominio/<slug>` → `<principal>`; …; central: `dominio/<slug>` → `main`.
+Aprova?
+```
+
+**Não faça merge, nem push no principal, nem PR.** O merge acontece depois, só com o sim explícito do humano, na ordem de entrega e sem force-push — ou como PR, se ele pedir (um por repo, citando os outros). Falha fora das demandas é o achado mais valioso desta fase: leve com a saída real e as três saídas — corrigir, emendar a spec, declarar fora de escopo.
