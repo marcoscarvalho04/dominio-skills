@@ -55,6 +55,7 @@ class TestSkillsDoRepo(unittest.TestCase):
         "dominio-codificar",
         "dominio-descrever",
         "dominio-especificar",
+        "dominio-historiar",
         "dominio-homologar",
         "dominio-orquestrar",
         "dominio-perguntar",
