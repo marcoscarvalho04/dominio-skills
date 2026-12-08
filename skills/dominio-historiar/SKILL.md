@@ -21,7 +21,7 @@ A spec é a **única fonte**. O que não está nela não entra na história: nã
 
 1. Escreva **só** `<central>/specs/<slug>-historia.md`. Nenhum repo alvo muda; a spec não muda.
 2. **Nada de Jira.** Nenhuma chamada de criação ou edição de issue, comentário ou transição, mesmo com o conector ligado. Ler o Jira só se o humano pedir.
-3. **Sem jargão que o leitor não precisa:** nada de caminho de arquivo, comando, nome de classe, hash de commit, ID de critério (`C7`) no corpo. Termo técnico inevitável (nome de serviço, de alerta) vem uma vez, com meia frase de explicação.
+3. **Sem jargão que o leitor não precisa:** nada de caminho de arquivo, comando, nome de classe, hash de commit, ID de critério (`C7`) em lugar nenhum da história. Termo técnico inevitável (nome de serviço, de alerta) vem uma vez, com meia frase de explicação.
 4. **Nomes de sistema ficam como são** (nome do repo/serviço): o Jira precisa deles para achar os times e os componentes.
 5. **Fiel à spec:** critério que não se traduz sem perder o sentido fica com o texto técnico, marcado `(técnico)`, em vez de ser reescrito errado.
 6. Pergunta em aberto da spec **sobe igual** para a história, sem resposta inventada.
@@ -70,18 +70,16 @@ Como <quem se beneficia>, quero <o que muda>, para <o benefício>.
 
 ## Perguntas em aberto
 - <da spec, iguais> | nenhuma
-
-## Rastreio
-- Spec: `specs/<slug>.md`; veredito: `specs/<slug>-veredito.md` | ainda sem veredito
-- Critério de aceite → critérios da spec: <1 → C1, C2; …>
 ```
+
+A história **não cita a spec, o veredito nem o repositório do catálogo**: o time que lê não os conhece. Nada de seção de rastreio.
 
 `Validação depois do deploy` e `Riscos e cuidados` saem se a spec não tem nada a dizer ali; as outras seções ficam (vazias escrevem "nenhum").
 
 ## Antes de fechar
 
-- [ ] Nenhum arquivo, comando, classe ou hash no corpo (só no `Rastreio`).
-- [ ] Todo critério da spec está coberto por algum critério de aceite (confira o `Rastreio`).
+- [ ] Nenhum arquivo, comando, classe, hash, ID de critério nem caminho de spec na história.
+- [ ] Todo critério da spec está coberto por algum critério de aceite (confira por fora, numa lista sua; ela não vai para o arquivo).
 - [ ] Nada na história que a spec não diga.
 - [ ] Perguntas em aberto da spec estão todas lá.
 - [ ] Nenhuma ferramenta de escrita do Jira foi chamada.
@@ -89,4 +87,4 @@ Como <quem se beneficia>, quero <o que muda>, para <o benefício>.
 
 ## Entrega
 
-Diga em poucas linhas: o caminho do rascunho, o commit, quantos critérios de aceite saíram de quantos da spec, o que ficou `(técnico)` e as perguntas em aberto. Termine perguntando se o humano quer ajustar o texto. **Não crie a issue.**
+Diga em poucas linhas: o caminho do rascunho, o commit, quantos critérios de aceite saíram de quantos da spec (só na resposta, não no arquivo), o que ficou `(técnico)` e as perguntas em aberto. Termine perguntando se o humano quer ajustar o texto. **Não crie a issue.**
