@@ -19,7 +19,7 @@ O destino é derivado, não é insumo: `<central>/dominios/<dominio>/<repo>/`, o
 
 O que a skill lê para descrever (só no alvo, só leitura), nesta ordem — detalhada no passo 2 do procedimento:
 
-1. Documentação: `README*`, `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING*`, `docs/` de alto nível.
+1. Documentação: `README*`, `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING*`, `docs/` de alto nível, e `CODEOWNERS` (`.github/`, raiz ou `docs/`).
 2. Manifestos de build e dependências (`pom.xml`, `package.json`, `pyproject.toml`, …).
 3. Pontos de entrada.
 4. Rotas/APIs oferecidas (controladores, handlers, routers).
@@ -53,7 +53,7 @@ Mais: `git` de consulta no alvo (commit, `origin`), as páginas já gravadas no 
    (preencher pelo humano)
    ```
    Não escreva nada além disso no `dominio.md`; se ele já existe, não o toque.
-1. **Identidade.** `git -C <alvo> rev-parse --short HEAD` (commit), `git -C <alvo> remote get-url origin` (remoto; vazio se não houver), data de hoje `AAAA-MM-DD`.
+1. **Identidade.** `git -C <alvo> rev-parse --short HEAD` (commit), `git -C <alvo> remote get-url origin` (remoto; vazio se não houver), data de hoje `AAAA-MM-DD`, e o **codeowner**: leia `.github/CODEOWNERS` (senão `CODEOWNERS`, senão `docs/CODEOWNERS`) e tome os donos da regra `*`, sem repetir, separados por vírgula (ex.: `@neon/time-a, @neon/time-b`). Regras por caminho (`*iam.tf*`, `/apps/x/`) não entram. Sem arquivo ou sem regra `*`: `não encontrado`. Não invente dono.
 2. **Leitura**, nesta ordem, parando de aprofundar quando já sabe o suficiente:
    - `README*`, `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING*`, `docs/` de alto nível.
    - Manifestos de build e dependências (`pom.xml`, `build.gradle*`, `package.json`, `pyproject.toml`, `requirements*.txt`, `go.mod`, `Cargo.toml`, `*.csproj`, …) → linguagens, frameworks, comandos.
@@ -74,7 +74,7 @@ Mais: `git` de consulta no alvo (commit, `origin`), as páginas já gravadas no 
    - `## Depende de` é dependência de execução (chamada, fila, banco, bucket). Acoplamento de build ou deploy (um compose que constrói o outro repo, um Terraform que lê o estado do outro) vai em `como-trabalhar.md`, não vira aresta.
 4. **Escreva as cinco páginas** em `<central>/dominios/<dominio>/<repo>/` no formato abaixo. Se o repo já está descrito sob **outro** domínio, pare e pergunte (mover ou manter) antes de gravar.
 5. **`locais.toml`**: no `locais.toml` da raiz do central, crie ou atualize a linha `<repo> = "<pasta do alvo com barras />"`; mantenha as outras linhas como estão. Esse arquivo não é versionado.
-6. **Confira**: os cinco arquivos existem; cada um tem `name`, `description`, `type`; o `dominio` do `index.md` é o nome da pasta do domínio; todas as seções obrigatórias existem; `git -C <alvo> status --porcelain` igual ao do começo.
+6. **Confira**: os cinco arquivos existem; cada um tem `name`, `description`, `type`; o `dominio` do `index.md` é o nome da pasta do domínio; o `index.md` tem `codeowner` (valor ou `não encontrado`); todas as seções obrigatórias existem; `git -C <alvo> status --porcelain` igual ao do começo.
 7. **Entregue** em poucas linhas: onde gravou, as rotas-base achadas, as dependências `[[...]]` achadas e por quê, e o que ficou `(não confirmado)`. Não comite nada — nem no alvo, nem no central (o humano decide).
 
 ## Formato
@@ -89,7 +89,7 @@ type: repositorio | oferece | depende | mapa | como-trabalhar
 ---
 ```
 
-`index.md` acrescenta, nesta ordem: `dominio: <slug>` (o domínio dado, igual à pasta onde a página fica), `remoto: <URL do origin>`, `linguagens: <lista separada por vírgula>`, `commit: <HEAD curto>`, `atualizado: <AAAA-MM-DD>`. **Nunca** escreva caminho local da máquina nas páginas (nem `caminho:` no frontmatter, nem `C:\...` no texto): caminho local só vai no `locais.toml`. Caminhos **dentro** do alvo (`src/...`) são bem-vindos.
+`index.md` acrescenta, nesta ordem: `dominio: <slug>` (o domínio dado, igual à pasta onde a página fica), `remoto: <URL do origin>`, `codeowner: <donos da regra * do CODEOWNERS, ou não encontrado>`, `linguagens: <lista separada por vírgula>`, `commit: <HEAD curto>`, `atualizado: <AAAA-MM-DD>`. **Nunca** escreva caminho local da máquina nas páginas (nem `caminho:` no frontmatter, nem `C:\...` no texto): caminho local só vai no `locais.toml`. Caminhos **dentro** do alvo (`src/...`) são bem-vindos.
 
 | arquivo | `type` | seções `##` obrigatórias, nesta ordem |
 |---|---|---|

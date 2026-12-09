@@ -12,7 +12,7 @@ Ferramenta do catálogo de repositórios agrupados por domínio de negócio: as 
 - `testes/` — `fixtures/dominios/ficticio/` é um catálogo de mentira usado pelos testes do servidor e do formato; `test_paginas.py` também confere o formato de tudo o que existir em `dominios/`.
 
 ## Formato das páginas
-Frontmatter `chave: valor` sem aninhamento: `name` (`<repo>` no index, `<repo>/<arquivo>` nas outras), `description`, `type` (`repositorio | oferece | depende | mapa | como-trabalhar`). `index.md` acrescenta `dominio`, `remoto`, `linguagens`, `commit`, `atualizado`.
+Frontmatter `chave: valor` sem aninhamento: `name` (`<repo>` no index, `<repo>/<arquivo>` nas outras), `description`, `type` (`repositorio | oferece | depende | mapa | como-trabalhar`). `index.md` acrescenta `dominio`, `remoto`, `codeowner` (donos da regra `*` do CODEOWNERS, ou `não encontrado`), `linguagens`, `commit`, `atualizado`.
 
 Seções `##` obrigatórias (vazias escrevem "nenhum"):
 - `index.md`: `O que faz`, `Páginas`

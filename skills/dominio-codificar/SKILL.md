@@ -1,20 +1,27 @@
 ---
 name: dominio-codificar
-description: Use quando existe uma spec de domínio aprovada no gate (`<central>/specs/<slug>.md`, escrita por `dominio-especificar`) e o próximo passo é implementá-la. Implementa repo a repo, na ordem de entrega, no branch `dominio/<slug>` de cada repositório afetado, com os testes da demanda; comita e faz push do branch (PR só a pedido). Normalmente despachada pelo `dominio-orquestrar` em contexto isolado. Entrega e para: não invoca `dominio-verificar`. NÃO use sem spec aprovada, nem para mudança pequena sem spec (isso é `dominio-alterar`).
+description: Use quando existe uma spec de domínio aprovada no gate (`<central>/specs/<slug>.md`, escrita por `dominio-especificar`) e o próximo passo é implementá-la. Implementa repo a repo, na ordem de entrega, no branch `dominio/<slug>` de cada repositório afetado, com os testes da demanda; comita e faz push do branch (PR só a pedido). Roda em contexto isolado (subagente ou sessão nova) ou, quando o humano pede explicitamente, no mesmo contexto da conversa, sem agente isolado. Entrega e para: não invoca `dominio-verificar`. NÃO use sem spec aprovada, nem para mudança pequena sem spec (isso é `dominio-alterar`).
 ---
 
 # dominio-codificar
 
 Implemente **tudo** que a spec pede, em cada repo afetado, e nada além. Escreva os testes **daquela demanda**.
 
+## Modo de execução
+
+- **Isolado (padrão).** Subagente ou sessão nova, limpa: não viu a spec ser escrita nem a conversa. É o que o `dominio-orquestrar` despacha.
+- **Mesmo contexto (só se o humano pedir explicitamente).** Quem já está na conversa implementa direto, sem despachar agente: gasta menos tokens, porque não repete a leitura do catálogo nem do repo. Use só com pedido explícito ("codifique aqui", "sem agente isolado", "no mesmo contexto"); não escolha este modo por conta, e não o deduza de o contexto já ter a spec.
+
+Nos dois modos o contrato é o mesmo: **a spec e os arquivos mandam, não a conversa.** No mesmo contexto, se você sabe algo que a spec não diz (decisão tomada no chat, preferência do humano), não implemente em cima disso: peça ao humano para registrar na spec (seção `Gate` ou o critério), comite, e só então siga. Regras duras, procedimento e entrega valem sem mudança. Uma diferença: a entrega vai para o humano na própria conversa, não para quem despachou.
+
 ## Insumos
 
-Você roda em sessão limpa: não viu a spec ser escrita nem a conversa. Precisa receber:
+Precisa receber (no modo isolado) ou ter à mão (no mesmo contexto):
 
 - **o caminho da spec aprovada** — `<central>/specs/<slug>.md`;
 - **o projeto central**.
 
-A spec é o contrato inteiro: repos, pastas, ordem de entrega, critérios, marginais. Se ela não basta, **pare e diga qual insumo falta** — não preencha a lacuna por conta.
+Insumo faltando: no mesmo contexto, pergunte ao humano; no isolado, pare e diga qual falta. A spec é o contrato inteiro: repos, pastas, ordem de entrega, critérios, marginais. Se ela não basta, **pare e diga qual insumo falta** — não preencha a lacuna por conta.
 
 ## Regras duras
 
