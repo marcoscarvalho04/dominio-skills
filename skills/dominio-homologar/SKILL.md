@@ -1,21 +1,28 @@
 ---
 name: dominio-homologar
-description: Use no FIM de um ciclo de specs de domínio — quando as specs já passaram por `dominio-verificar` e chegou a hora de fechar. Roda a suíte completa de cada repositório afetado, reescreve ou confere as páginas do catálogo no branch `dominio/<slug>` do central, prepara as perguntas de arquitetura e pede a aprovação dos merges, sem fazer merge. Normalmente despachada pelo `dominio-orquestrar` em contexto isolado. NÃO use por spec no meio do ciclo (isso é `dominio-verificar`), nem para mudança feita por `dominio-alterar`.
+description: Use no FIM de um ciclo de specs de domínio — quando as specs já passaram por `dominio-verificar` e chegou a hora de fechar. Roda a suíte completa de cada repositório afetado, reescreve ou confere as páginas do catálogo no branch `dominio/<slug>` do central, prepara as perguntas de arquitetura e pede a aprovação dos merges, sem fazer merge. Roda em contexto isolado (subagente ou sessão nova) ou, quando o humano pede explicitamente, no mesmo contexto da conversa, sem agente isolado. NÃO use por spec no meio do ciclo (isso é `dominio-verificar`), nem para mudança feita por `dominio-alterar`.
 ---
 
 # dominio-homologar
 
 Fim do ciclo. Três coisas: a suíte inteira de cada repo, o catálogo em dia, e as perguntas que só o humano responde.
 
+## Modo de execução
+
+- **Isolado (padrão).** Subagente ou sessão nova, limpa. É o que o `dominio-orquestrar` despacha.
+- **Mesmo contexto (só se o humano pedir explicitamente).** Quem já está na conversa homologa direto, sem despachar agente, para economizar tokens. Use só com pedido explícito ("homologue aqui", "sem agente isolado", "no mesmo contexto"); não escolha este modo por conta.
+
+Nos dois modos nada muda no que se faz: suíte completa antes de abrir o código (Passo 1), catálogo (Passo 2), perguntas de arquitetura que você **não** responde (Passo 3) e o pedido de merge sem fazer merge (Passo 4). No mesmo contexto, as perguntas de arquitetura têm de sair da leitura do código e da spec, não da memória da conversa. A independência do veredito continua sendo do `dominio-verificar`, que não muda.
+
 ## Insumos
 
-Você roda em sessão limpa. Precisa receber:
+Precisa receber (no modo isolado) ou ter à mão (no mesmo contexto):
 
 - **as specs do ciclo e seus vereditos** — `<central>/specs/<slug>.md` e `<slug>-veredito.md`;
 - **o projeto central**;
 - **o ref base de cada repo, por spec** — o do ciclo, não o da última volta de correção.
 
-Faltou um? **Pare e diga qual.** Spec em quarentena (não fechou) não entra.
+Faltou um? **Pare e diga qual** (no mesmo contexto, pergunte ao humano). Spec em quarentena (não fechou) não entra.
 
 ## Passo 1 — A suíte completa de cada repo
 

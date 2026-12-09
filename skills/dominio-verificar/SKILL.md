@@ -1,21 +1,26 @@
 ---
 name: dominio-verificar
-description: Use quando `dominio-codificar` terminou uma spec de domínio e o próximo passo é um veredito independente contra ela — por repo e por critério, rodando só os testes que a demanda toca e conferindo o contrato entre produtor e consumidor. Grava o veredito em `<central>/specs/<slug>-veredito.md`. Normalmente despachada pelo `dominio-orquestrar` em contexto isolado. NÃO roda a suíte completa, NÃO atualiza o catálogo e NÃO faz perguntas de arquitetura (isso é `dominio-homologar`); NÃO use para mudança feita por `dominio-alterar`, que não tem spec.
+description: Use quando `dominio-codificar` terminou uma spec de domínio e o próximo passo é um veredito independente contra ela — por repo e por critério, rodando só os testes que a demanda toca e conferindo o contrato entre produtor e consumidor. Grava o veredito em `<central>/specs/<slug>-veredito.md`. Roda em contexto isolado (subagente ou sessão nova) ou, quando o humano pede explicitamente, no mesmo contexto da conversa, sem agente isolado (a leitura deixa de ser independente e o veredito diz isso). NÃO roda a suíte completa, NÃO atualiza o catálogo e NÃO faz perguntas de arquitetura (isso é `dominio-homologar`); NÃO use para mudança feita por `dominio-alterar`, que não tem spec.
 ---
 
 # dominio-verificar
 
 Prove que a demanda faz o que a spec pediu, em cada repo. Só a demanda.
 
+## Modo de execução
+
+- **Isolado (padrão).** Subagente ou sessão nova, limpa: não escreveu o código, e é bom que seja assim. É o que o `dominio-orquestrar` despacha. O Passo 2 abre ainda um leitor de contexto limpo.
+- **Mesmo contexto (só se o humano pedir explicitamente).** Quem já está na conversa verifica direto, sem despachar agente, para economizar tokens. Use só com pedido explícito ("verifique aqui", "sem agente isolado", "no mesmo contexto"); não escolha este modo por conta. Passo 1 e Passo 3 não mudam. No Passo 2, não se abre o leitor limpo: a leitura é feita aqui, **só a partir da spec e dos arquivos de diff, abertos com Read**, nunca da memória da conversa nem do que se sabe do código, seguindo o mesmo molde e gravando no mesmo arquivo. Quem escreveu o código, ou viu quem escreveu, não é leitor independente: o veredito abre com a linha `Modo: mesmo contexto — leitura não independente`, e o reporte repete isso. O estado da demanda não pode ser declarado "atendida" só por essa leitura se algum critério ficou sem teste que rodou.
+
 ## Insumos
 
-Você roda em sessão limpa: não escreveu o código, e é bom que seja assim. Precisa receber:
+Precisa receber (no modo isolado) ou ter à mão (no mesmo contexto):
 
 - **o caminho da spec** — `<central>/specs/<slug>.md`;
 - **o projeto central**;
 - **o ref base de cada repo** — contra o que medir: `git -C <pasta> merge-base <principal> dominio/<slug>` (ou o branch da spec de que esta depende).
 
-Faltou um? **Pare e diga qual.** Não estime o base por data nem por histórico. As pastas dos repos vêm da seção `Repositórios` da spec.
+Faltou um? **Pare e diga qual** (no mesmo contexto, pergunte ao humano). Não estime o base por data nem por histórico. As pastas dos repos vêm da seção `Repositórios` da spec.
 
 ## O que você NÃO faz
 
@@ -30,7 +35,7 @@ Em cada repo, no branch `dominio/<slug>`: os testes que citam os critérios da s
 ## Passo 2 — Leitura limpa
 
 1. Grave o diff de cada repo num arquivo, numa pasta temporária fora dos repos e do central: `git -C <pasta> diff <base>..dominio/<slug> > <tmp>/<repo>.diff` (só o diff, sem mensagens de commit). Diff colado no pedido chega cortado; em arquivo, não.
-2. Abra um subagente de contexto limpo com este pedido — **molde fixo, sem uma linha de prosa sua**:
+2. Abra um subagente de contexto limpo com este pedido — **molde fixo, sem uma linha de prosa sua** (no modo mesmo contexto, não há subagente: cumpra o molde aqui, como descrito em "Modo de execução"):
 
 ```
 Leia <central>/specs/<slug>.md e os diffs <tmp>/<repo>.diff (um por repo da spec), com Read.
