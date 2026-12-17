@@ -21,7 +21,7 @@ Precisa receber (no modo isolado) ou ter à mão (no mesmo contexto):
 - **o caminho da spec aprovada** — `<central>/specs/<slug>.md`;
 - **o projeto central**.
 
-Insumo faltando: no mesmo contexto, pergunte ao humano; no isolado, pare e diga qual falta. A spec é o contrato inteiro: repos, pastas, ordem de entrega, critérios, marginais. Pasta da spec que não existe nesta máquina (máquina nova, por exemplo): clone o `remoto` do `index.md` em `<pai do central>/<repo>`, como na seção “Máquina sem pastas locais” do `CLAUDE.md` do central; o branch da spec, se já existe no remoto (volta de correção), vem com `git -C <pasta> fetch origin dominio/<slug>`. Se ela não basta, **pare e diga qual insumo falta** — não preencha a lacuna por conta.
+Insumo faltando: no mesmo contexto, pergunte ao humano; no isolado, pare e diga qual falta. A spec é o contrato inteiro: repos, pastas, ordem de entrega, critérios, marginais. Pasta da spec que não existe nesta máquina (máquina nova, por exemplo): clone o `remoto` do `index.md` em `<pai do central>/<repo>`, como na seção “Máquina sem pastas locais” do `CLAUDE.md` do central; o branch da spec, se já existe no remoto (volta de correção), vem com `git -C <pasta> fetch origin dominio/<slug>`. Se a spec não basta, **pare e diga qual insumo falta** — não preencha a lacuna por conta.
 
 ## Regras duras
 
