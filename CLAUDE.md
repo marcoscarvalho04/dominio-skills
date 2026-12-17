@@ -23,6 +23,21 @@ Seções `##` obrigatórias (vazias escrevem "nenhum"):
 
 Itens: `- <coisa> — <para quê> — \`<caminho/no/alvo>\``. Outro repo é `[[<repo>]]`; dependência externa é texto. Não confirmado no código leva `(não confirmado)`.
 
+**Segredos nunca entram nas páginas.** De `.env*`, `application*.yml|properties`, `config/`, CI ou qualquer outro arquivo, registre só o **nome** da variável ou chave e onde ela é lida (ex.: `` - `PAGAMENTO_API_KEY` — chave do provedor — `src/config/pagamento.ts` ``), nunca o valor. Vale para senha, token, chave de API, segredo de cliente OAuth, chave privada, string de conexão com credencial e URL com usuário/senha ou token na query: dessas, escreva o host sem a credencial ou só o nome da variável. Na dúvida se um valor é segredo, trate como segredo. As páginas são versionadas: valor copiado vai para o histórico do Git.
+
+## Máquina sem pastas locais
+As skills funcionam também numa máquina nova (por exemplo, uma sessão em nuvem), sem o central nem os repos clonados e sem `locais.toml`:
+- **Central:** o cwd, se for um central; senão o caminho dado; senão uma URL ou `dono/repo` do GitHub dada no pedido — clone numa pasta nova e use-a; senão **pergunte**. Não procure pelo disco.
+- **Pasta de um repo do catálogo**, nesta ordem: a linha do `locais.toml`; uma pasta vizinha do central cujo `origin` seja igual ao `remoto` do `index.md`; um clone do `remoto` em `<pai do central>/<repo>` (o clone só cria a pasta, não muda nada no remoto). Ao clonar, grave a linha no `locais.toml` — exceto em skill só leitura (`dominio-perguntar`), que clona numa pasta temporária fora do central e não grava nada.
+- Clone que falha (sem acesso, sem rede): pare naquele repo e diga o erro; não invente a pasta.
+- Skills instaladas em `~/.claude/skills/` não sobrevivem a uma máquina nova: rode `python instalar.py` depois de clonar o central, ou leia `skills/<nome>/SKILL.md` direto do central.
+
+## Travas comuns
+Toda skill que comita, faz push ou roda testes segue as mesmas travas:
+- **Commit** só no branch `dominio/<slug>` (do repo alvo ou do central) — nunca no principal, nunca no branch que por acaso estiver em uso. Árvore suja ou branch inesperado: pare e pergunte.
+- **Push** só de `dominio/<slug>`, sem `--force`, e só nos repos que o plano confirmado (`dominio-alterar`) ou a spec aprovada no gate listam como recebendo push. Nunca push no principal, nunca merge.
+- **Teste ou comando que altera ou apaga dados** (migration, seed, teste de integração contra banco, fila ou serviço) só roda depois de confirmar que o ambiente é isolado (local, container, banco de teste). Sem como confirmar: não rode e reporte `não rodou — ambiente não confirmado como isolado`.
+
 ## Como a skill `dominio-alterar` lê isto
 `dominios/*/dominio.md` para achar o domínio; depois `index.md`, `oferece.md`, `depende.md` dos candidatos; `como-trabalhar.md` para os comandos de teste; `locais.toml` para achar a pasta local.
 

@@ -11,8 +11,8 @@ Descreve **um** repositório (o alvo) em cinco páginas fixas, gravadas sob um d
 
 O que a skill precisa saber antes de começar:
 
-- **alvo**: o repositório a descrever — o caminho que o humano der, ou o cwd.
-- **projeto central**: a pasta do catálogo (tem `dominios/` e `servidor.py`). É o cwd se o cwd for um central; senão, o caminho que o humano der no pedido; senão, **pergunte**. Não procure o central pelo disco nem o adivinhe.
+- **alvo**: o repositório a descrever — o caminho que o humano der; senão uma URL ou `dono/repo` do GitHub, clonada em `<pai do central>/<repo>`; senão o cwd.
+- **projeto central**: a pasta do catálogo (tem `dominios/` e `servidor.py`). É o cwd se o cwd for um central; senão, o caminho que o humano der no pedido; senão, uma URL ou `dono/repo` do GitHub dada no pedido, clonada numa pasta nova; senão, **pergunte**. Não procure o central pelo disco nem o adivinhe. Numa máquina sem pastas locais, siga a seção “Máquina sem pastas locais” do `CLAUDE.md` do central.
 - **domínio**: slug kebab-case (`imoveis`, `pagamentos`). Tem de vir **explícito** no pedido. Se não vier, **pergunte antes de ler o repositório**, listando os domínios que já existem (`<central>/dominios/*/`) e a opção de criar um novo. **Nunca** deduza o domínio do código, do nome do repo ou do caminho. Slug que não é kebab-case: pergunte de novo.
 
 O destino é derivado, não é insumo: `<central>/dominios/<dominio>/<repo>/`, onde `<repo>` é o basename da pasta do alvo.
@@ -35,10 +35,11 @@ Mais: `git` de consulta no alvo (commit, `origin`), as páginas já gravadas no 
 
 1. **O alvo é só leitura, sem exceção.** Não crie, não altere, não apague, não comite nada nele — nem pasta de saída.
 2. Comandos permitidos no alvo: leitura de arquivos e `git` de consulta (`rev-parse`, `remote get-url`, `log`, `ls-files`, `status`). Nada de build, install ou teste — rodar build pode gerar arquivos no alvo.
-3. Escreva **só** em `<central>/dominios/<dominio>/<repo>/`, na linha do repo no `<central>/locais.toml` e, se o domínio for novo, em `<central>/dominios/<dominio>/dominio.md`.
+3. Escreva **só** em `<central>/dominios/<dominio>/<repo>/`, na linha do repo no `<central>/locais.toml` e, se o domínio for novo, em `<central>/dominios/<dominio>/dominio.md`. A única outra escrita permitida é o clone do alvo ou do central, quando vêm do GitHub.
 4. Sem script de extração: leia como uma pessoa leria. Não dependa de OpenAPI nem de docker-compose existirem.
 5. Item que você não conseguiu confirmar lendo o código leva o sufixo `(não confirmado)`. Não invente.
 6. No começo e no fim, rode `git -C <alvo> status --porcelain` e confira que a saída é idêntica. Se mudou, pare e diga o que mudou.
+7. **Segredos nunca entram nas páginas.** Ao ler `.env*`, `application*.yml|properties`, `config/`, CI ou qualquer configuração, registre só o **nome** da variável ou chave e onde ela é lida — nunca o valor. Senha, token, chave de API, segredo OAuth, chave privada, string de conexão com credencial, URL com usuário/senha ou token: escreva o host sem a credencial ou só o nome da variável. Na dúvida, trate como segredo. As páginas vão para o Git, e valor copiado fica no histórico.
 
 ## Procedimento
 
@@ -74,7 +75,7 @@ Mais: `git` de consulta no alvo (commit, `origin`), as páginas já gravadas no 
    - `## Depende de` é dependência de execução (chamada, fila, banco, bucket). Acoplamento de build ou deploy (um compose que constrói o outro repo, um Terraform que lê o estado do outro) vai em `como-trabalhar.md`, não vira aresta.
 4. **Escreva as cinco páginas** em `<central>/dominios/<dominio>/<repo>/` no formato abaixo. Se o repo já está descrito sob **outro** domínio, pare e pergunte (mover ou manter) antes de gravar.
 5. **`locais.toml`**: no `locais.toml` da raiz do central, crie ou atualize a linha `<repo> = "<pasta do alvo com barras />"`; mantenha as outras linhas como estão. Esse arquivo não é versionado.
-6. **Confira**: os cinco arquivos existem; cada um tem `name`, `description`, `type`; o `dominio` do `index.md` é o nome da pasta do domínio; o `index.md` tem `codeowner` (valor ou `não encontrado`); todas as seções obrigatórias existem; `git -C <alvo> status --porcelain` igual ao do começo.
+6. **Confira**: os cinco arquivos existem; nenhuma página tem valor de segredo (regra 7); cada um tem `name`, `description`, `type`; o `dominio` do `index.md` é o nome da pasta do domínio; o `index.md` tem `codeowner` (valor ou `não encontrado`); todas as seções obrigatórias existem; `git -C <alvo> status --porcelain` igual ao do começo.
 7. **Entregue** em poucas linhas: onde gravou, as rotas-base achadas, as dependências `[[...]]` achadas e por quê, e o que ficou `(não confirmado)`. Não comite nada — nem no alvo, nem no central (o humano decide).
 
 ## Formato
@@ -104,6 +105,6 @@ type: repositorio | oferece | depende | mapa | como-trabalhar
 - `## Páginas` do index tem exatamente: `- [[<repo>/oferece]]`, `- [[<repo>/depende]]`, `- [[<repo>/mapa]]`, `- [[<repo>/como-trabalhar]]`.
 - Em `APIs`, a coisa é a rota-base com os métodos, ex.: `` - `/api/v1/users` (GET, POST, PUT /{id}) — cadastro de usuários — `src/.../UserController.java` ``.
 - `Comandos` lista build, teste e execução como estão no repo (README, manifestos, scripts), sem rodá-los.
-- `Convenções` registra, quando o repo tiver: convenções de teste (framework, onde ficam, padrão de nome); onde ficam configuração e ambiente (properties/`.env`/variáveis, segredos, CORS, permissões) e infraestrutura (Terraform/Helm/compose, CI). Isso alimenta o checklist de alterações marginais do `dominio-alterar`.
+- `Convenções` registra, quando o repo tiver: convenções de teste (framework, onde ficam, padrão de nome); onde ficam configuração e ambiente (properties/`.env`/variáveis, segredos — só os nomes, nunca os valores —, CORS, permissões) e infraestrutura (Terraform/Helm/compose, CI). Isso alimenta o checklist de alterações marginais do `dominio-alterar`.
 - `Instruções do repositório` resume o que `CLAUDE.md`/`AGENTS.md`/`CONTRIBUTING` mandam; se não existem, `nenhum`.
 - Sem `##` extras e sem `#` de título no corpo: o servidor já mostra o nome do repo.

@@ -22,11 +22,13 @@ Precisa receber (no modo isolado) ou ter à mão (no mesmo contexto):
 - **o projeto central**;
 - **o ref base de cada repo, por spec** — o do ciclo, não o da última volta de correção.
 
-Faltou um? **Pare e diga qual** (no mesmo contexto, pergunte ao humano). Spec em quarentena (não fechou) não entra.
+Faltou um? **Pare e diga qual** (no mesmo contexto, pergunte ao humano). Spec em quarentena (não fechou) não entra. Pasta da spec que não existe nesta máquina (máquina nova, por exemplo): clone o `remoto` do `index.md` em `<pai do central>/<repo>`, como na seção “Máquina sem pastas locais” do `CLAUDE.md` do central, e traga o branch com `git -C <pasta> fetch origin dominio/<slug>`; se o branch não existe no remoto, pare e diga.
 
 ## Passo 1 — A suíte completa de cada repo
 
 Em cada repo afetado, no branch `dominio/<slug>`, rode **tudo** o que `como-trabalhar.md` (ou as instruções do repo) lista: unitário, integração, lint, build. Uma vez, aqui, **antes de abrir o código**. O que só ela pega é quebra fora da demanda — teste antigo reprovando o comportamento novo, migration que colide, config compartilhada.
+
+Suíte ou comando que altera ou apaga dados (integração contra banco, fila ou serviço, migration, seed) só roda depois de confirmar que o ambiente é isolado (local, container, banco de teste). Sem como confirmar, não rode aquela suíte e reporte `não rodou — ambiente não confirmado como isolado`.
 
 Reporte número real por repo e suíte: executa, passa, falha.
 
@@ -34,7 +36,7 @@ Reporte número real por repo e suíte: executa, passa, falha.
 
 Com a suíte verde num repo, no branch `dominio/<slug>` do central:
 
-1. Reescreva só as seções afetadas das páginas daquele repo (`oferece.md` para rota/evento/tabela nova, `depende.md` nos dois repos da aresta — inclusive contrato espelhado —, `mapa.md`, `como-trabalhar.md`), no formato do `dominio-descrever`. Se o critério `[central]` já está satisfeito, só confira.
+1. Reescreva só as seções afetadas das páginas daquele repo (`oferece.md` para rota/evento/tabela nova, `depende.md` nos dois repos da aresta — inclusive contrato espelhado —, `mapa.md`, `como-trabalhar.md`), no formato da seção “Formato das páginas” do `CLAUDE.md` do central — inclusive a regra de segredos: só nomes de variável, nunca valores. Se o critério `[central]` já está satisfeito, só confira.
 2. No `index.md`, `commit` = `git -C <pasta> rev-parse --short dominio/<slug>` e `atualizado` = hoje.
 3. Nunca escreva caminho local nas páginas versionadas.
 4. Comite as páginas no branch do central.

@@ -21,7 +21,7 @@ Precisa receber (no modo isolado) ou ter à mão (no mesmo contexto):
 - **o caminho da spec aprovada** — `<central>/specs/<slug>.md`;
 - **o projeto central**.
 
-Insumo faltando: no mesmo contexto, pergunte ao humano; no isolado, pare e diga qual falta. A spec é o contrato inteiro: repos, pastas, ordem de entrega, critérios, marginais. Se ela não basta, **pare e diga qual insumo falta** — não preencha a lacuna por conta.
+Insumo faltando: no mesmo contexto, pergunte ao humano; no isolado, pare e diga qual falta. A spec é o contrato inteiro: repos, pastas, ordem de entrega, critérios, marginais. Pasta da spec que não existe nesta máquina (máquina nova, por exemplo): clone o `remoto` do `index.md` em `<pai do central>/<repo>`, como na seção “Máquina sem pastas locais” do `CLAUDE.md` do central; o branch da spec, se já existe no remoto (volta de correção), vem com `git -C <pasta> fetch origin dominio/<slug>`. Se ela não basta, **pare e diga qual insumo falta** — não preencha a lacuna por conta.
 
 ## Regras duras
 
@@ -38,9 +38,9 @@ Para cada repo, **na ordem de entrega da spec**:
 1. Branch e identidade (regras 1 e 3); leia as instruções do repo (regra 4).
 2. Implemente os critérios marcados com esse repo, os de contrato em que ele é produtor ou consumidor, e as marginais dele (menos "páginas do catálogo"), na ordem do plano.
 3. Cada critério do repo ganha teste que o cita (`C1`, `C2`, …). Nenhum critério sem teste.
-4. Rode **só os testes desta demanda**, com os comandos de `como-trabalhar.md` (ou os que as instruções do repo mandam). A suíte completa é do `dominio-homologar`. Tocou código compartilhado e desconfia de quebra fora da demanda? Diga na entrega, não rode tudo.
+4. Rode **só os testes desta demanda**, com os comandos de `como-trabalhar.md` (ou os que as instruções do repo mandam). Teste que altera ou apaga dados só em ambiente confirmado como isolado; sem como confirmar, não rode e reporte `não rodou — ambiente não confirmado como isolado` em "O que está vermelho". A suíte completa é do `dominio-homologar`. Tocou código compartilhado e desconfia de quebra fora da demanda? Diga na entrega, não rode tudo.
 5. Comite no branch (`git -C <pasta> add <arquivos>` e `git -C <pasta> commit`), na convenção de mensagem do repo, citando o slug.
-6. Com `origin`, `git -C <pasta> push -u origin dominio/<slug>`; sem remoto, diga que ficou só local.
+6. Se a spec marca `push de dominio/<slug>: sim` para o repo, `git -C <pasta> push -u origin dominio/<slug>` — a aprovação no gate cobre esse push, e ele é o que deixa o branch visível para `dominio-verificar` e `dominio-homologar` numa máquina nova. Marcado `só local` ou sem remoto: diga que ficou só local.
 
 Padrão de código: o do repo. Nunca deixe o código pior do que estava; nome que declara intenção; comentário só para o porquê. **Escopo estrito**: o que a spec não pediu vira uma linha na entrega, não código. Critério que se mostra impossível ou errado: pare e diga.
 

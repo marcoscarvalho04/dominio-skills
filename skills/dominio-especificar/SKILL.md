@@ -12,7 +12,7 @@ Você não escreve código nem teste, e não toca nenhum repositório alvo. Term
 ## Insumos
 
 - **pedido**: a demanda, em linguagem de negócio.
-- **projeto central**: o cwd, se for um central (`dominios/` + `servidor.py`); senão o caminho dado; senão **pergunte**. Não procure pelo disco.
+- **projeto central**: o cwd, se for um central (`dominios/` + `servidor.py`); senão o caminho dado; senão uma URL ou `dono/repo` do GitHub dada no pedido, clonada numa pasta nova; senão **pergunte**. Não procure pelo disco.
 - **domínio**: slug kebab-case, um ou mais. Tem de vir **explícito**. Se não vier, **pergunte antes de ler o catálogo**, listando `<central>/dominios/*/`. **Nunca** deduza o domínio do pedido, do código ou do nome de um repo.
 
 A spec é lida por sessões limpas que não viram esta conversa. O que não estiver escrito nela não chega do outro lado.
@@ -26,7 +26,7 @@ A spec é lida por sessões limpas que não viram esta conversa. O que não esti
 ## Procedimento
 
 1. **Domínio e repos.** Leia `dominios/<dominio>/dominio.md` e, dos repos do domínio, `index.md`, `oferece.md`, `depende.md`. Siga os `[[...]]` de `depende.md` nos dois sentidos (inclusive `espelha …`) para achar quem consome o que muda — mesmo em outro domínio.
-2. **Pasta e identidade de cada repo afetado.** Resolva a pasta pela linha `<repo> = "<pasta>"` do `<central>/locais.toml` (sem linha: pastas vizinhas do central com `origin` = `remoto`; senão pergunte). Confira `git -C <pasta> remote get-url origin` contra o `remoto` do `index.md`; se divergir, registre em "Perguntas em aberto" — esse repo não pode ser implementado assim.
+2. **Pasta e identidade de cada repo afetado.** Resolva a pasta pela linha `<repo> = "<pasta>"` do `<central>/locais.toml` (sem linha: pastas vizinhas do central com `origin` = `remoto`; senão clone o `remoto` em `<pai do central>/<repo>` e grave a linha — o clone não muda o repositório; clone que falha vai para "Perguntas em aberto"). Confira `git -C <pasta> remote get-url origin` contra o `remoto` do `index.md`; se divergir, registre em "Perguntas em aberto" — esse repo não pode ser implementado assim.
 3. **Precisão.** Se as páginas não bastam para nomear arquivos, leia o código do alvo, só leitura. `como-trabalhar.md` dá comandos de teste e convenções.
 4. **Marginais.** Percorra por repo o checklist do `dominio-alterar` — testes; contrato espelhado no consumidor; migrations e dados existentes; configuração e ambiente; segurança e autorização; documentação do repo; observabilidade; páginas do catálogo — cada item com o arquivo ou `não se aplica — <motivo>`. Marginal que precisa ser verdade no fim vira critério.
 5. **Ordem de entrega e compatibilidade** entre os repos (dono do contrato antes do consumidor; o consumidor velho quebra com o dono novo?).
@@ -57,7 +57,7 @@ A spec é lida por sessões limpas que não viram esta conversa. O que não esti
 [slugs de specs que fecham antes desta, ou "nenhuma"]
 
 ## Repositórios
-- `<repo>` — <pasta do locais.toml> — origin = remoto: sim | NÃO (<os dois valores>) — <papel: dono do contrato, consumidor…>
+- `<repo>` — <pasta do locais.toml> — origin = remoto: sim | NÃO (<os dois valores>) — push de `dominio/<slug>`: sim | só local — <papel: dono do contrato, consumidor…>
 
 ## Ordem de entrega
 <repo A> → <repo B> — <por quê>
@@ -99,7 +99,7 @@ Nada além disso. Passou de duas telas, está explicando em vez de decidir — c
 ## Antes de fechar
 
 - [ ] Domínio explícito, dado pelo humano.
-- [ ] Todo repo afetado tem pasta e `origin` conferido.
+- [ ] Todo repo afetado tem pasta, `origin` conferido e push declarado (sim | só local) — a aprovação no gate cobre esse push.
 - [ ] Todo critério é falsificável, tem uma observação só e está marcado por repo ou contrato.
 - [ ] São 15 ou menos.
 - [ ] Todo repo tem os oito itens de marginais.
