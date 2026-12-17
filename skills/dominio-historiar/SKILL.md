@@ -26,7 +26,7 @@ A spec é a **única fonte**. O que não está nela não entra na história: nã
 5. **Fiel à spec:** critério que não se traduz sem perder o sentido fica com o texto técnico, marcado `(técnico)`, em vez de ser reescrito errado.
 6. **Sem seção de perguntas em aberto.** Pergunta em aberto da spec não entra na história; vai na resposta ao humano, que decide se vira outra história.
 7. Frases curtas, bullets curtos. Uma ideia por linha.
-8. Comite o arquivo no branch atual do central, só ele (`git status --porcelain` deve ficar limpo). Sem push: o central pode não ter remoto.
+8. Comite o arquivo no branch `dominio/<slug>` do central (o da spec), só ele (`git status --porcelain` deve ficar limpo). Nunca no principal nem no branch que por acaso estiver em uso: se `dominio/<slug>` não existe ou a árvore está suja, pare e pergunte. Sem push: o central pode não ter remoto.
 
 ## Procedimento
 

@@ -20,7 +20,7 @@ Precisa receber (no modo isolado) ou ter à mão (no mesmo contexto):
 - **o projeto central**;
 - **o ref base de cada repo** — contra o que medir: `git -C <pasta> merge-base <principal> dominio/<slug>` (ou o branch da spec de que esta depende).
 
-Faltou um? **Pare e diga qual** (no mesmo contexto, pergunte ao humano). Não estime o base por data nem por histórico. As pastas dos repos vêm da seção `Repositórios` da spec.
+Faltou um? **Pare e diga qual** (no mesmo contexto, pergunte ao humano). Não estime o base por data nem por histórico. As pastas dos repos vêm da seção `Repositórios` da spec. Pasta da spec que não existe nesta máquina (máquina nova, por exemplo): clone o `remoto` do `index.md` em `<pai do central>/<repo>`, como na seção “Máquina sem pastas locais” do `CLAUDE.md` do central, e traga o branch com `git -C <pasta> fetch origin dominio/<slug>`; se o branch não existe no remoto, pare e diga — o código não está nesta máquina.
 
 ## O que você NÃO faz
 
@@ -30,7 +30,7 @@ Faltou um? **Pare e diga qual** (no mesmo contexto, pergunte ao humano). Não es
 
 ## Passo 1 — Rode o que a demanda toca
 
-Em cada repo, no branch `dominio/<slug>`: os testes que citam os critérios da spec, mais os que compartilham código com eles (comandos de `como-trabalhar.md`). **Antes de abrir o código.** Reporte a saída real — passou, falhou, não rodou. Comando que altera ou apaga dado só depois de confirmar que o ambiente é isolado.
+Em cada repo, no branch `dominio/<slug>`: os testes que citam os critérios da spec, mais os que compartilham código com eles (comandos de `como-trabalhar.md`). **Antes de abrir o código.** Reporte a saída real — passou, falhou, não rodou. Comando que altera ou apaga dado só depois de confirmar que o ambiente é isolado; sem como confirmar, não rode e reporte `não rodou — ambiente não confirmado como isolado`.
 
 ## Passo 2 — Leitura limpa
 

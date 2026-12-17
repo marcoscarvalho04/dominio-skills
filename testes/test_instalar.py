@@ -140,5 +140,43 @@ class TestCadeiaComSpec(unittest.TestCase):
         self.assertIn("| `não verificável` | sobe para o humano", texto)
 
 
+
+class TestAjustesDaAvaliacao(unittest.TestCase):
+    """Segredos, máquina sem pastas locais e travas comuns."""
+
+    def test_descrever_proibe_valor_de_segredo(self):
+        texto = corpo("dominio-descrever")
+        self.assertIn("**Segredos nunca entram nas páginas.**", texto)
+        self.assertIn("nunca o valor", texto)
+
+    def test_claude_md_tem_segredos_maquina_nova_e_travas(self):
+        texto = (RAIZ_DO_REPO / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertIn("**Segredos nunca entram nas páginas.**", texto)
+        self.assertIn("## Máquina sem pastas locais", texto)
+        self.assertIn("## Travas comuns", texto)
+
+    def test_quem_reescreve_paginas_cita_a_regra_de_segredos(self):
+        for nome in ("dominio-alterar", "dominio-homologar"):
+            self.assertIn("nunca valores", corpo(nome), nome)
+
+    def test_perguntar_clona_em_pasta_temporaria_sem_gravar(self):
+        texto = corpo("dominio-perguntar")
+        self.assertIn("clone o `remoto` do `index.md` numa pasta temporária fora do central", texto)
+        self.assertIn("sem gravar nada no `locais.toml`", texto)
+
+    def test_testes_com_dados_exigem_ambiente_isolado(self):
+        for nome in ("dominio-alterar", "dominio-codificar", "dominio-verificar", "dominio-homologar"):
+            self.assertIn("não rodou — ambiente não confirmado como isolado", corpo(nome), nome)
+
+    def test_historiar_comita_no_branch_da_spec(self):
+        texto = corpo("dominio-historiar")
+        self.assertIn("Comite o arquivo no branch `dominio/<slug>` do central", texto)
+        self.assertNotIn("branch atual do central", texto)
+
+    def test_push_declarado_no_que_o_humano_aprova(self):
+        self.assertIn("Push: dominio/<slug> em", corpo("dominio-alterar"))
+        self.assertIn("push de `dominio/<slug>`: sim | só local", corpo("dominio-especificar"))
+        self.assertIn("push de dominio/<slug>: sim", corpo("dominio-codificar"))
+
 if __name__ == "__main__":
     unittest.main()

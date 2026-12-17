@@ -24,6 +24,10 @@ python instalar.py
 
 Copia `skills/*` para `~/.claude/skills/` (`--destino` para outra pasta). Rode de novo depois de mudar algo em `skills/`. Se já houver uma skill de mesmo nome que não foi instalada por este instalador, ele para e diz qual é, sem copiar nenhuma.
 
+## Máquina nova (sessão em nuvem)
+
+As skills não dependem de ter tudo clonado: sem `locais.toml`, o central pode vir de uma URL do GitHub e cada repo é clonado do `remoto` do seu `index.md` (a `dominio-perguntar` clona numa pasta temporária e não grava nada). Depois de clonar o central numa máquina nova, rode `python instalar.py` de novo. Regras completas em `CLAUDE.md`, seções “Máquina sem pastas locais” e “Travas comuns”.
+
 ## Navegar no catálogo
 
 ```
